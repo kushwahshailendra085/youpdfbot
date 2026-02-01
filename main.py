@@ -187,7 +187,7 @@ async def download_video_async(video_id, progress_callback=None):
             except Exception as e:
                 pass  # Ignore progress callback errors silently
     
-      def download_sync():
+    def download_sync():
         ydl_opts = {
             'format': 'best[height<=720]/best',
             'outtmpl': output_file,
@@ -380,10 +380,10 @@ def start_request(user_id, video_id, title="Processing...", task=None):
 def finish_request(request_id):
     """Finish tracking a request"""
     if request_id in processing_requests:
-        user_id = processing_requests(request_id)['user_id']
+        user_id = processing_requests[request_id]['user_id']
         
         # Cancel task if it exists
-        task = processing_requests(request_id).get('task')
+        task = processing_requests[request_id].get('task')
         if task and not task.done():
             task.cancel()
         
@@ -896,16 +896,9 @@ async def handle_url(update: Update, context: ContextTypes.DEFAULT_TYPE):
                     # Create simple text progress bar
                     bar_length = 20
                     filled_length = int(bar_length * percent_value / 100)
-                    # Use different unicode characters for a more advanced look
-                    # Example: using different shade blocks or combining characters
-                    # This is a simple example, more complex patterns are possible
-                    filled_char = '▓' # Or '▒', '░', '█'
+                    filled_char = '▓'
                     empty_char = '░'
                     bar = filled_char * filled_length + empty_char * (bar_length - filled_length)
-                    
-                    # Add a simple animation indicator (optional)
-                    # indicators = ['-', '\\', '|', '/']
-                    # animation_frame = indicators[int(time.time() * 4) % len(indicators)]
 
                     await status_msg.edit_text(
                         f"⬇️ Downloading Video... ✨\n"
@@ -963,9 +956,6 @@ async def handle_url(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     # Start processing task (non-blocking)
     task = asyncio.create_task(process_video_task())
-    
-    # Store task reference
-    # Note: Task will be tracked in processing_requests once request_id is created
 
 async def handle_other_messages(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Handle non-URL messages"""
@@ -1055,6 +1045,7 @@ def main():
         application.add_handler(CommandHandler("broadcast", broadcast))
         application.add_handler(CommandHandler("usercount", usercount))
         application.add_handler(CommandHandler("sendexcel", sendexcel))
+        
         # URL handler (for YouTube URLs)
         url_handler = MessageHandler(
             filters.TEXT & (filters.Regex(r'youtube\.com|youtu\.be') | filters.Regex(r'https?://')), 
@@ -1082,4 +1073,3 @@ def main():
 if __name__ == '__main__':
     keep_alive()  # Start Flask server for Render health checks
     main()
-

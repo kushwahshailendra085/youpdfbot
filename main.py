@@ -187,7 +187,7 @@ async def download_video_async(video_id, progress_callback=None):
             except Exception as e:
                 pass  # Ignore progress callback errors silently
     
-    def download_sync():
+      def download_sync():
         ydl_opts = {
             'format': 'best[height<=720]/best',
             'outtmpl': output_file,
@@ -199,6 +199,21 @@ async def download_video_async(video_id, progress_callback=None):
             'fragment_retries': 5,
             'extractaudio': False,
             'keepvideo': True,
+            # Anti-bot detection bypass
+            'user_agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+            'referer': 'https://www.youtube.com/',
+            'http_headers': {
+                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+                'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+                'Accept-Language': 'en-us,en;q=0.5',
+                'Sec-Fetch-Mode': 'navigate',
+            },
+            'extractor_args': {
+                'youtube': {
+                    'player_client': ['android', 'web'],
+                    'player_skip': ['webpage', 'configs'],
+                }
+            },
         }
         
         try:

@@ -47,7 +47,7 @@ logging.getLogger('urllib3').setLevel(logging.WARNING)
 logger = logging.getLogger(__name__)
 
 # Your Telegram Bot Token
-TELEGRAM_TOKEN = os.getenv('TELEGRAM_TOKEN', '8291795992:AAHTRxEOgqGLSaqR9CChb72C1iVIL7Uqg2w')
+TELEGRAM_TOKEN = os.getenv('TELEGRAM_TOKEN', '8291795992:AAFtTqlBoA-rik59KBT6mKXtI-WZ4N7RtEE')
 
 
 # Channel की settings

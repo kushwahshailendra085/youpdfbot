@@ -1,0 +1,9 @@
+python-telegram-bot
+opencv-python
+numpy
+Pillow
+fpdf
+yt-dlp
+scikit-image
+python-dotenv
+Flask

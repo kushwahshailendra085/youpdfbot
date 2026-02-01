@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+.env
+*.json
+*.xlsx
+error_log.txt
+.DS_Store
+.github/
+frontend/
+cleanup_project.py
+extract_and_merge_users.py
+run.py
